@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    color: #b30059;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.9);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 2;
+    max-width: 400px;
+  }
+
+  h1, .tease, .countdown {
+    opacity: 0;
+    transition: opacity 1s ease, transform 0.5s ease;
+  }
+
+  h1 {
+    font-size: 2.2em;
+    margin: 20px 0;
+  }
+
+  .tease {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+  }
+
+  .countdown {
+    font-size: 2em;
+    margin: 20px 0;
+    font-weight: bold;
+  }
+
+  .hearts {
+    font-size: 1.8em;
+    margin: 15px 0;
+  }
+
+  .buttons {
+    margin-top: 20px;
+  }
+
+  button {
+    font-size: 1.2em;
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff4b7d, #ff85a1);
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+    opacity: 0;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+
+  .floating-heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.8); opacity:0; }
+    10% { opacity:1; }
+    100% { transform: translateY(-10vh) scale(1); opacity:0; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="tease">...</div>
+  <div class="countdown"></div>
+  <h1 id="question">Hey my BabaGirllll 💘</h1>
+  <div class="buttons">
+    <button onclick="answer()">Yes 💕</button>
+    <button onclick="answer()">Of course 💖</button>
+  </div>
+  <div class="hearts">💖 💕 💗 💞</div>
+</div>
+
+<script>
+const tease = document.querySelector('.tease');
+const countdownEl = document.querySelector('.countdown');
+const question = document.getElementById('question');
+const buttons = document.querySelector('.buttons');
+const hearts = document.querySelector('.hearts');
+
+const countdownNumbers = ['3','2','1'];
+
+// Step 1: Tease message
+setTimeout(() => {
+  tease.innerText = "I have something to ask you...";
+  tease.style.opacity = 1;
+}, 500);
+
+// Step 2: Fade out tease and start countdown
+setTimeout(() => {
+  tease.style.opacity = 0;
+  startCountdown();
+}, 3000);
+
+// Countdown function
+function startCountdown() {
+  let i = 0;
+  function nextNumber() {
+    if(i < countdownNumbers.length){
+      countdownEl.innerText = countdownNumbers[i];
+      countdownEl.style.opacity = 1;
+      countdownEl.style.transform = 'scale(1.5)';
+      setTimeout(() => {
+        countdownEl.style.opacity = 0;
+        countdownEl.style.transform = 'scale(1)';
+        i++;
+        nextNumber();
+      }, 800);
+    } else {
+      showQuestion();
+    }
+  }
+  nextNumber();
+}
+
+// Step 3: Show question and buttons
+function showQuestion(){
+  question.style.opacity = 1;
+  buttons.querySelectorAll('button').forEach(b=>b.style.opacity = 1);
+  hearts.style.opacity = 1;
+}
+
+// Step 4: Answer click
+function answer(){
+  buttons.style.display = 'none';
+  question.innerText = "Thank you for being the bestest in the restest 💖";
+
+  // Confetti
+  for(let i=0;i<100;i++){
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti-piece');
+    confetti.style.backgroundColor = ['#ff4b7d','#ff85a1','#ff6f91','#fcd5ce'][Math.floor(Math.random()*4)];
+    confetti.style.left = Math.random()*100 + 'vw';
+    confetti.style.animationDuration = 2 + Math.random()*2 + 's';
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(),4000);
+  }
+
+  // Floating hearts
+  for(let i=0;i<20;i++){
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.animationDuration = 3 + Math.random()*2 + 's';
+    heart.innerText = '💖';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
